@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JFLETCHERART — Fine Art Photography Prints</title>
+    <meta name="description" content="Museum-quality photographic artwork crafted for modern spaces. Premium fine art photography prints by J Fletcher.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFFFFF',
+                        secondary: '#F8F8F8',
+                        charcoal: '#1A1A1A',
+                        medgray: '#6B6B6B',
+                        accent: '#111111',
+                        gold: '#B89A60',
+                        goldLight: '#D4BA82',
+                        border: '#E8E8E8',
+                        borderLight: '#F0F0F0',
+                    },
+                    fontFamily: {
+                        playfair: ['Playfair Display', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        body { font-family: 'Inter', sans-serif; color: #1A1A1A; background: #FFFFFF; overflow-x: hidden; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F8F8F8; }
+        ::-webkit-scrollbar-thumb { background: #C0C0C0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-slide-down { animation: slideDown 0.4s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+
+        /* Reveal on scroll */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Hero parallax */
+        .hero-parallax { will-change: transform; transition: transform 0.1s linear; }
+
+        /* Image zoom */
+        .img-zoom { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .group:hover .img-zoom { transform: scale(1.05); }
+
+        /* Product card hover */
+        .product-card { transition: box-shadow 0.4s ease, transform 0.4s ease; }
+        .product-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.1); transform: translateY(-4px); }
+        .product-card .quick-view { opacity: 0; transform: translateY(8px); transition: all 0.3s ease; }
+        .product-card:hover .quick-view { opacity: 1; transform: translateY(0); }
+        .product-card .add-reveal { opacity: 0; transform: translateY(8px); transition: all 0.3s ease 0.05s; }
+        .product-card:hover .add-reveal { opacity: 1; transform: translateY(0); }
+
+        /* Collection hover */
+        .collection-card .overlay { opacity: 0; transition: opacity 0.5s ease; }
+        .collection-card:hover .overlay { opacity: 1; }
+        .collection-card .cat-title { transform: translateY(10px); transition: transform 0.5s ease; }
+        .collection-card:hover .cat-title { transform: translateY(0); }
+
+        /* Header scroll */
+        .header-scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid #E8E8E8; }
+        .header-scrolled .logo-text { color: #1A1A1A; }
+        .header-scrolled .nav-link { color: #1A1A1A; }
+        .header-scrolled .nav-icon { color: #1A1A1A; }
+
+        /* Modal overlay */
+        .modal-overlay { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+
+        /* Size selector */
+        .size-btn.active { background: #111111; color: #FFFFFF; border-color: #111111; }
+
+        /* Filter button */
+        .filter-btn.active { background: #111111; color: #FFFFFF; border-color: #111111; }
+
+        /* Checkout steps */
+        .step-active { color: #1A1A1A; border-color: #1A1A1A; }
+        .step-complete { color: #B89A60; border-color: #B89A60; }
+        .step-inactive { color: #D0D0D0; border-color: #E8E8E8; }
+
+        /* Toast */
+        .toast { animation: slideDown 0.4s ease-out, fadeIn 0.3s ease-out; }
+
+        /* Gold line */
+        .gold-line { width: 40px; height: 1px; background: #B89A60; }
+
+        /* Masonry */
+        .masonry-grid { columns: 3; column-gap: 20px; }
+        .masonry-item { break-inside: avoid; margin-bottom: 20px; }
+        @media (max-width: 1023px) { .masonry-grid { columns: 2; } }
+        @media (max-width: 639px) { .masonry-grid { columns: 1; } }
+
+        /* Testimonial slider */
+        .testimonial-track { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Mobile menu */
+        .mobile-menu { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .mobile-menu.open { transform: translateX(0); }
+
+        /* Cart drawer */
+        .cart-drawer { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .cart-drawer.open { transform: translateX(0); }
+
+        /* Gallery zoom */
+        .gallery-zoom { cursor: zoom-in; }
+        .gallery-zoom:hover { cursor: zoom-in; }
+
+        /* Quantity */
+        .qty-btn { transition: background 0.2s; }
+        .qty-btn:hover { background: #F0F0F0; }
+
+        /* Accordion */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .accordion-content.open { max-height: 200px; }
+        .accordion-icon { transition: transform 0.3s ease; }
+        .accordion-icon.rotated { transform: rotate(180deg); }
+
+        /* Smooth page sections */
+        section { position: relative; }
+
+        /* Input focus */
+        input:focus, textarea:focus, select:focus { outline: none; border-color: #1A1A1A; }
+
+        /* Loading shimmer */
+        .shimmer { background: linear-gradient(90deg, #F0F0F0 25%, #E0E0E0 50%, #F0F0F0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+
+        /* Sticky purchase mobile */
+        @media (max-width: 639px) {
+            .sticky-purchase { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="fixed top-6 right-6 z-[200] flex flex-col gap-3"></div>
+
+<!-- Navigation -->
+<header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 z-50" onclick="closeAllModals(); window.scrollTo({top:0,behavior:'smooth'}); return false;">
+                <span class="logo-text font-playfair text-xl md:text-2xl font-600 tracking-wide text-white transition-colors duration-300">JFLETCHER<span class="text-gold">ART</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-10">
+                <a href="#hero" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors duration-300 tracking-wide uppercase" onclick="closeAllModals()">Home</a>
+                <a href="#collections" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors duration-300 tracking-wide uppercase" onclick="closeAllModals()">Collections</a>
+                <a href="#bestsellers" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors duration-300 tracking-wide uppercase" onclick="closeAllModals()">Best Sellers</a>
+                <a href="#artist" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors duration-300 tracking-wide uppercase" onclick="closeAllModals()">About</a>
+                <a href="#contact" class="nav-link text-sm font-medium text-white/90 hover:text-white transition-colors duration-300 tracking-wide uppercase" onclick="closeAllModals()">Contact</a>
+            </nav>
+
+            <!-- Right Icons -->
+            <div class="flex items-center gap-5">
+                <button onclick="toggleSearch()" class="nav-icon text-white/90 hover:text-white transition-colors duration-300" aria-label="Search">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button onclick="openCart()" class="nav-icon text-white/90 hover:text-white transition-colors duration-300 relative" aria-label="Cart">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cartCount" class="absolute -top-2 -right-2 w-4 h-4 bg-gold text-white text-[10px] font-semibold rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="lg:hidden nav-icon text-white/90 hover:text-white transition-colors duration-300 z-50" aria-label="Menu">
+                    <i data-lucide="menu" class="w-5 h-5" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Search Overlay -->
+<div id="searchOverlay" class="fixed inset-0 z-[100] bg-white hidden animate-fade-in" style="padding-top: 80px;">
+    <div class="max-w-2xl mx-auto px-6 pt-12">
+        <div class="flex items-center gap-4 border-b-2 border-charcoal pb-4">
+            <i data-lucide="search" class="w-6 h-6 text-medgray"></i>
+            <input id="searchInput" type="text" placeholder="Search prints, collections..." class="flex-1 text-2xl font-playfair bg-transparent border-none placeholder:text-medgray/50" onkeyup="handleSearch(event)">
+            <button onclick="toggleSearch()" class="text-medgray hover:text-charcoal transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div id="searchResults" class="mt-8"></div>
+        <div class="mt-8">
+            <p class="text-xs uppercase tracking-widest text-medgray mb-4">Popular Searches</p>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="document.getElementById('searchInput').value='Landscapes'; handleSearch({key:'Enter'})" class="px-4 py-2 border border-border rounded-full text-sm text-medgray hover:border-charcoal hover:text-charcoal transition-colors">Landscapes</button>
+                <button onclick="document.getElementById('searchInput').value='Coastal'; handleSearch({key:'Enter'})" class="px-4 py-2 border border-border rounded-full text-sm text-medgray hover:border-charcoal hover:text-charcoal transition-colors">Coastal</button>
+                <button onclick="document.getElementById('searchInput').value='Black & White'; handleSearch({key:'Enter'})" class="px-4 py-2 border border-border rounded-full text-sm text-medgray hover:border-charcoal hover:text-charcoal transition-colors">Black & White</button>
+                <button onclick="document.getElementById('searchInput').value='Nature'; handleSearch({key:'Enter'})" class="px-4 py-2 border border-border rounded-full text-sm text-medgray hover:border-charcoal hover:text-charcoal transition-colors">Nature</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-[90] bg-white">
+    <div class="flex flex-col justify-center items-center h-full gap-8">
+        <a href="#hero" onclick="toggleMobileMenu()" class="font-playfair text-3xl text-charcoal hover:text-gold transition-colors">Home</a>
+        <a href="#collections" onclick="toggleMobileMenu()" class="font-playfair text-3xl text-charcoal hover:text-gold transition-colors">Collections</a>
+        <a href="#bestsellers" onclick="toggleMobileMenu()" class="font-playfair text-3xl text-charcoal hover:text-gold transition-colors">Best Sellers</a>
+        <a href="#artist" onclick="toggleMobileMenu()" class="font-playfair text-3xl text-charcoal hover:text-gold transition-colors">About</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="font-playfair text-3xl text-charcoal hover:text-gold transition-colors">Contact</a>
+        <div class="gold-line mt-4"></div>
+        <div class="flex gap-6 mt-4">
+            <a href="#" class="text-medgray hover:text-charcoal transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="text-medgray hover:text-charcoal transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartOverlay" class="fixed inset-0 z-[80] modal-overlay hidden" onclick="closeCart()"></div>
+<div id="cartDrawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md z-[85] bg-white shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-border">
+        <h3 class="font-playfair text-xl">Your Cart</h3>
+        <button onclick="closeCart()" class="text-medgray hover:text-charcoal transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4">
+        <div id="emptyCart" class="flex flex-col items-center justify-center h-full text-center">
+            <i data-lucide="shopping-bag" class="w-12 h-12 text-border mb-4"></i>
+            <p class="text-medgray text-sm">Your cart is empty</p>
+            <button onclick="closeCart()" class="mt-4 text-sm underline text-charcoal hover:text-gold transition-colors">Continue Shopping</button>
+        </div>
+        <div id="cartItemsList" class="space-y-4 hidden"></div>
+    </div>
+    <div id="cartFooter" class="border-t border-border px-6 py-5 hidden">
+        <div class="flex justify-between mb-2">
+            <span class="text-medgray text-sm">Subtotal</span>
+            <span id="cartSubtotal" class="font-medium">£0</span>
+        </div>
+        <div class="flex justify-between mb-4">
+            <span class="text-medgray text-sm">Shipping</span>
+            <span class="text-sm text-medgray">Calculated at checkout</span>
+        </div>
+        <button onclick="openCheckout()" class="w-full bg-accent text-white py-4 text-sm font-medium uppercase tracking-widest hover:bg-charcoal transition-colors duration-300">
+            Proceed to Checkout
+        </button>
+        <div class="flex items-center justify-center gap-4 mt-4 text-xs text-medgray">
+            <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-3 h-3"></i> Secure</span>
+            <span class="flex items-center gap-1"><i data-lucide="truck" class="w-3 h-3"></i> Free Shipping £150+</span>
+        </div>
+    </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div id="productModal" class="fixed inset-0 z-[100] hidden">
+    <div class="modal-overlay absolute inset-0" onclick="closeProductModal()"></div>
+    <div class="relative z-10 bg-white h-full overflow-y-auto">
+        <button onclick="closeProductModal()" class="fixed top-6 right-6 z-20 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-secondary transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div id="productModalContent" class="max-w-[1400px] mx-auto px-6 lg:px-10 py-24 lg:py-12"></div>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="fixed inset-0 z-[110] hidden">
+    <div class="modal-overlay absolute inset-0" onclick="closeCheckout()"></div>
+    <div class="relative z-10 bg-white h-full overflow-y-auto">
+        <button onclick="closeCheckout()" class="fixed top-6 left-6 z-20 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-secondary transition-colors">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <div id="checkoutContent" class="max-w-2xl mx-auto px-6 py-24"></div>
+    </div>
+</div>
+
+<!-- Fullscreen Gallery -->
+<div id="galleryFullscreen" class="fixed inset-0 z-[120] bg-black hidden">
+    <button onclick="closeFullscreenGallery()" class="absolute top-6 right-6 z-10 w-10 h-10 text-white/70 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button onclick="prevGalleryImage()" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center text-white/70 hover:text-white transition-colors">
+        <i data-lucide="chevron-left" class="w-8 h-8"></i>
+    </button>
+    <button onclick="nextGalleryImage()" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center text-white/70 hover:text-white transition-colors">
+        <i data-lucide="chevron-right" class="w-8 h-8"></i>
+    </button>
+    <img id="fullscreenImage" src="" alt="" class="w-full h-full object-contain">
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="hero" class="relative h-screen min-h-[700px] overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="https://picsum.photos/seed/fletcher-hero-landscape/1920/1080.jpg" alt="Fine Art Photography" class="hero-parallax w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/50"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
+        <div class="animate-fade-up opacity-0" style="animation-fill-mode: forwards;">
+            <div class="gold-line mx-auto mb-8"></div>
+            <h1 class="font-playfair text-4xl sm:text-5xl md:text-7xl lg:text-8xl text-white font-500 leading-[1.05] tracking-tight">
+                Fine Art<br>Photography Prints
+            </h1>
+            <p class="mt-6 text-white/70 text-base md:text-lg font-light max-w-xl mx-auto leading-relaxed">
+                Museum-quality photographic artwork crafted for modern spaces.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+                <a href="#collections" class="px-10 py-4 bg-white text-charcoal text-sm font-medium uppercase tracking-widest hover:bg-gold hover:text-white transition-all duration-300">
+                    Explore Collection
+                </a>
+                <a href="#bestsellers" class="px-10 py-4 border border-white/40 text-white text-sm font-medium uppercase tracking-widest hover:bg-white/10 transition-all duration-300">
+                    Best Sellers
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <i data-lucide="chevron-down" class="w-5 h-5 text-white/50"></i>
+    </div>
+</section>
+
+<!-- ==================== FEATURED COLLECTIONS ==================== -->
+<section id="collections" class="py-24 md:py-32 bg-white">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16 reveal">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-4">Curated Collections</p>
+            <h2 class="font-playfair text-3xl md:text-5xl font-500 tracking-tight">Explore by Theme</h2>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5">
+            <a href="#shop" onclick="filterByCollection('landscapes')" class="collection-card group relative aspect-[3/4] overflow-hidden cursor-pointer reveal delay-100">
+                <img src="https://picsum.photos/seed/coll-land/600/800.jpg" alt="Landscapes" class="w-full h-full object-cover img-zoom">
+                <div class="overlay absolute inset-0 bg-black/40 flex items-end p-5">
+                    <div class="cat-title">
+                        <h3 class="font-playfair text-xl text-white">Landscapes</h3>
+                    </div>
+                </div>
+            </a>
+            <a href="#shop" onclick="filterByCollection('coastal')" class="collection-card group relative aspect-[3/4] overflow-hidden cursor-pointer reveal delay-200">
+                <img src="https://picsum.photos/seed/coll-coast/600/800.jpg" alt="Coastal" class="w-full h-full object-cover img-zoom">
+                <div class="overlay absolute inset-0 bg-black/40 flex items-end p-5">
+                    <div class="cat-title">
+                        <h3 class="font-playfair text-xl text-white">Coastal</h3>
+                    </div>
+                </div>
+            </a>
+            <a href="#shop" onclick="filterByCollection('nature')" class="collection-card group relative aspect-[3/4] overflow-hidden cursor-pointer reveal delay-300">
+                <img src="https://picsum.photos/seed/coll-nature/600/800.jpg" alt="Nature" class="w-full h-full object-cover img-zoom">
+                <div class="overlay absolute inset-0 bg-black/40 flex items-end p-5">
+                    <div class="cat-title">
+                        <h3 class="font-playfair text-xl text-white">Nature</h3>
+                    </div>
+                </div>
+            </a>
+            <a href="#shop" onclick="filterByCollection('black-white')" class="collection-card group relative aspect-[3/4] overflow-hidden cursor-pointer reveal delay-400">
+                <img src="https://picsum.photos/seed/coll-bw/600/800.jpg" alt="Black & White" class="w-full h-full object-cover img-zoom grayscale">
+                <div class="overlay absolute inset-0 bg-black/40 flex items-end p-5">
+                    <div class="cat-title">
+                        <h3 class="font-playfair text-xl text-white">Black & White</h3>
+                    </div>
+                </div>
+            </a>
+            <a href="#shop" onclick="filterByCollection('fine-art')" class="collection-card group relative aspect-[3/4] overflow-hidden cursor-pointer col-span-2 lg:col-span-1 reveal delay-500">
+                <img src="https://picsum.photos/seed/coll-fineart/600/800.jpg" alt="Fine Art Series" class="w-full h-full object-cover img-zoom">
+                <div class="overlay absolute inset-0 bg-black/40 flex items-end p-5">
+                    <div class="cat-title">
+                        <h3 class="font-playfair text-xl text-white">Fine Art Series</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== BEST SELLING PRINTS ==================== -->
+<section id="bestsellers" class="py-24 md:py-32 bg-secondary">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 reveal">
+            <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-4">Most Loved</p>
+                <h2 class="font-playfair text-3xl md:text-5xl font-500 tracking-tight">Best Selling Prints</h2>
+            </div>
+            <a href="#shop" class="mt-4 md:mt-0 text-sm font-medium text-charcoal hover:text-gold transition-colors flex items-center gap-2">
+                View All <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+        <div class="masonry-grid" id="bestSellersGrid">
+            <!-- Filled by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ARTIST STORY ==================== -->
+<section id="artist" class="py-24 md:py-32 bg-white">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div class="reveal">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/fletcher-portrait/700/900.jpg" alt="J Fletcher" class="w-full aspect-[3/4] object-cover">
+                    <div class="absolute -bottom-6 -right-6 bg-gold text-white px-6 py-4 hidden lg:block">
+                        <p class="font-playfair text-3xl font-500">15+</p>
+                        <p class="text-xs uppercase tracking-widest mt-1">Years Creating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal delay-200">
+                <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-4">The Artist</p>
+                <h2 class="font-playfair text-3xl md:text-5xl font-500 tracking-tight mb-6">Behind the Lens</h2>
+                <div class="gold-line mb-8"></div>
+                <p class="text-medgray leading-relaxed mb-6">
+                    For over fifteen years, I've travelled the world seeking moments of extraordinary light, atmosphere, and emotion. Every print in this collection represents a deeply personal encounter with the landscape — a fleeting moment of magic, carefully preserved and presented.
+                </p>
+                <p class="text-medgray leading-relaxed mb-8">
+                    Each photograph is printed to museum standards using archival pigment inks on heavyweight Hahnemühle cotton paper, ensuring your artwork will endure for generations. I believe fine art photography should be accessible, and every piece is crafted to bring gallery-quality beauty into your home.
+                </p>
+                <a href="#contact" class="inline-flex items-center gap-2 text-sm font-medium text-charcoal hover:text-gold transition-colors uppercase tracking-widest">
+                    Discover the Artist <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SHOP / COLLECTION PAGE ==================== -->
+<section id="shop" class="py-24 md:py-32 bg-secondary">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="text-center mb-12 reveal">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-4">The Gallery</p>
+            <h2 class="font-playfair text-3xl md:text-5xl font-500 tracking-tight">Shop All Prints</h2>
+        </div>
+
+        <!-- Sticky Filters -->
+        <div id="filterBar" class="sticky top-20 z-30 bg-secondary/95 backdrop-blur-md py-4 mb-8 -mx-6 lg:-mx-10 px-6 lg:px-10 border-b border-borderLight reveal">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <!-- Search -->
+                <div class="relative flex-1 max-w-xs">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-medgray"></i>
+                    <input id="shopSearch" type="text" placeholder="Search..." class="w-full pl-10 pr-4 py-2.5 border border-border bg-white text-sm rounded-none" oninput="filterProducts()">
+                </div>
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-btn active px-4 py-2 border border-border text-xs uppercase tracking-widest transition-all duration-300" data-filter="all" onclick="setFilter('all')">All</button>
+                    <button class="filter-btn px-4 py-2 border border-border text-xs uppercase tracking-widest transition-all duration-300" data-filter="landscapes" onclick="setFilter('landscapes')">Landscapes</button>
+                    <button class="filter-btn px-4 py-2 border border-border text-xs uppercase tracking-widest transition-all duration-300" data-filter="coastal" onclick="setFilter('coastal')">Coastal</button>
+                    <button class="filter-btn px-4 py-2 border border-border text-xs uppercase tracking-widest transition-all duration-300" data-filter="nature" onclick="setFilter('nature')">Nature</button>
+                    <button class="filter-btn px-4 py-2 border border-border text-xs uppercase tracking-widest transition-all duration-300" data-filter="black-white" onclick="setFilter('black-white')">B&W</button>
+                    <button class="filter-btn px-4 py-2 border border-border text-xs uppercase tracking-widest transition-all duration-300" data-filter="fine-art" onclick="setFilter('fine-art')">Fine Art</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Filled by JS -->
+        </div>
+        <div id="noResults" class="text-center py-20 hidden">
+            <i data-lucide="image-off" class="w-12 h-12 text-border mx-auto mb-4"></i>
+            <p class="text-medgray">No prints found matching your criteria.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section id="testimonials" class="py-24 md:py-32 bg-white overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16 reveal">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-4">Collector's Words</p>
+            <h2 class="font-playfair text-3xl md:text-5xl font-500 tracking-tight">What Our Collectors Say</h2>
+        </div>
+        <div class="relative reveal">
+            <div class="overflow-hidden">
+                <div id="testimonialTrack" class="testimonial-track flex">
+                    <div class="min-w-full px-4 lg:px-16">
+                        <div class="max-w-3xl mx-auto text-center">
+                            <i data-lucide="quote" class="w-10 h-10 text-gold/30 mx-auto mb-8"></i>
+                            <blockquote class="font-playfair text-2xl md:text-4xl font-400 leading-relaxed text-charcoal mb-8">
+                                "The print quality is absolutely stunning. The colours are vivid yet subtle, and the paper has a beautiful texture. It looks like it belongs in a gallery."
+                            </blockquote>
+                            <p class="font-medium text-charcoal">Sarah Mitchell</p>
+                            <p class="text-sm text-medgray mt-1">London, UK</p>
+                        </div>
+                    </div>
+                    <div class="min-w-full px-4 lg:px-16">
+                        <div class="max-w-3xl mx-auto text-center">
+                            <i data-lucide="quote" class="w-10 h-10 text-gold/30 mx-auto mb-8"></i>
+                            <blockquote class="font-playfair text-2xl md:text-4xl font-400 leading-relaxed text-charcoal mb-8">
+                                "I've purchased three prints now and each one has exceeded my expectations. The packaging was impeccable and the artwork arrived in perfect condition."
+                            </blockquote>
+                            <p class="font-medium text-charcoal">David Chen</p>
+                            <p class="text-sm text-medgray mt-1">New York, US</p>
+                        </div>
+                    </div>
+                    <div class="min-w-full px-4 lg:px-16">
+                        <div class="max-w-3xl mx-auto text-center">
+                            <i data-lucide="quote" class="w-10 h-10 text-gold/30 mx-auto mb-8"></i>
+                            <blockquote class="font-playfair text-2xl md:text-4xl font-400 leading-relaxed text-charcoal mb-8">
+                                "J Fletcher's work has completely transformed our living space. The coastal series brings such a sense of calm. Truly museum-worthy art."
+                            </blockquote>
+                            <p class="font-medium text-charcoal">Emma & James Wright</p>
+                            <p class="text-sm text-medgray mt-1">Sydney, Australia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-6 mt-10">
+                <button onclick="prevTestimonial()" class="w-10 h-10 border border-border rounded-full flex items-center justify-center hover:border-charcoal transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <div class="flex gap-2" id="testimonialDots"></div>
+                <button onclick="nextTestimonial()" class="w-10 h-10 border border-border rounded-full flex items-center justify-center hover:border-charcoal transition-colors">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== NEWSLETTER ==================== -->
+<section id="newsletter" class="py-24 md:py-32 bg-accent text-white">
+    <div class="max-w-xl mx-auto px-6 text-center reveal">
+        <div class="gold-line mx-auto mb-8" style="background: #D4BA82;"></div>
+        <h2 class="font-playfair text-3xl md:text-5xl font-500 tracking-tight mb-4">Join the Collector's List</h2>
+        <p class="text-white/60 font-light mb-10">Be the first to discover new releases, exclusive editions, and behind-the-scenes stories.</p>
+        <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" id="newsletterEmail" required placeholder="Your email address" class="flex-1 px-6 py-4 bg-white/10 border border-white/20 text-white placeholder:text-white/40 text-sm focus:border-white/50">
+            <button type="submit" class="px-8 py-4 bg-gold text-white text-sm font-medium uppercase tracking-widest hover:bg-goldLight transition-colors duration-300">
+                Subscribe
+            </button>
+        </form>
+        <p class="text-white/30 text-xs mt-4">No spam. Unsubscribe anytime.</p>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="contact" class="bg-white border-t border-border">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 py-16 md:py-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 lg:gap-8">
+            <!-- Brand -->
+            <div class="col-span-2 md:col-span-4 lg:col-span-1 mb-4 lg:mb-0">
+                <span class="font-playfair text-xl font-600 tracking-wide">JFLETCHER<span class="text-gold">ART</span></span>
+                <p class="text-medgray text-sm mt-4 leading-relaxed max-w-xs">Museum-quality fine art photography prints, crafted with care for modern spaces.</p>
+                <div class="flex gap-4 mt-6">
+                    <a href="#" class="text-medgray hover:text-charcoal transition-colors" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-medgray hover:text-charcoal transition-colors" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-medgray hover:text-charcoal transition-colors" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            <!-- Collections -->
+            <div>
+                <h4 class="text-xs uppercase tracking-widest font-medium mb-5">Collections</h4>
+                <ul class="space-y-3">
+                    <li><a href="#shop" onclick="filterByCollection('landscapes')" class="text-sm text-medgray hover:text-charcoal transition-colors">Landscapes</a></li>
+                    <li><a href="#shop" onclick="filterByCollection('coastal')" class="text-sm text-medgray hover:text-charcoal transition-colors">Coastal</a></li>
+                    <li><a href="#shop" onclick="filterByCollection('nature')" class="text-sm text-medgray hover:text-charcoal transition-colors">Nature</a></li>
+                    <li><a href="#shop" onclick="filterByCollection('black-white')" class="text-sm text-medgray hover:text-charcoal transition-colors">Black & White</a></li>
+                    <li><a href="#shop" onclick="filterByCollection('fine-art')" class="text-sm text-medgray hover:text-charcoal transition-colors">Fine Art Series</a></li>
+                </ul>
+            </div>
+            <!-- Information -->
+            <div>
+                <h4 class="text-xs uppercase tracking-widest font-medium mb-5">Information</h4>
+                <ul class="space-y-3">
+                    <li><a href="#artist" class="text-sm text-medgray hover:text-charcoal transition-colors">About</a></li>
+                    <li><a href="#" class="text-sm text-medgray hover:text-charcoal transition-colors">Shipping</a></li>
+                    <li><a href="#" class="text-sm text-medgray hover:text-charcoal transition-colors">Returns</a></li>
+                    <li><a href="#" class="text-sm text-medgray hover:text-charcoal transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="text-sm text-medgray hover:text-charcoal transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h4 class="text-xs uppercase tracking-widest font-medium mb-5">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="text-sm text-medgray">hello@jfletcherart.com</li>
+                    <li class="text-sm text-medgray">+44 (0) 123 456 7890</li>
+                    <li class="text-sm text-medgray">Mon – Fri, 9am – 5pm GMT</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-medgray">&copy; 2026 JFletcherArt. All rights reserved. Design By Al Mahmud</p>
+            <div class="flex items-center gap-4 text-xs text-medgray">
+                <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Secure Payments</span>
+                <span>•</span>
+                <span class="flex items-center gap-1"><i data-lucide="credit-card" class="w-3 h-3"></i> Visa / Mastercard / PayPal</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ==================== DATA ====================
+const products = [
+    { id: 1, title: "Golden Hour Horizon", collection: "landscapes", orientation: "landscape", image: "fletcher-gh-horizon", aspect: "3/2", bestseller: true, desc: "A breathtaking sunset captures warm amber light spilling across rolling hills, creating layers of golden silhouettes." },
+    { id: 2, title: "Atlantic Whisper", collection: "coastal", orientation: "landscape", image: "fletcher-atlantic-wh", aspect: "3/2", bestseller: true, desc: "Gentle waves caress a rugged shoreline as morning mist softens the coastal landscape into a dreamlike scene." },
+    { id: 3, title: "Ancient Oak", collection: "nature", orientation: "portrait", image: "fletcher-ancient-oak", aspect: "2/3", bestseller: true, desc: "A centuries-old oak tree stands solitary in a misty meadow, its branches reaching like open arms." },
+    { id: 4, title: "Monolith in Mist", collection: "black-white", orientation: "portrait", image: "fletcher-monolith-mist", aspect: "2/3", bestseller: true, desc: "A dramatic monolithic rock formation emerges from thick fog, rendered in deep blacks and luminous whites." },
+    { id: 5, title: "Ethereal Flow", collection: "fine-art", orientation: "landscape", image: "fletcher-ethereal-flow", aspect: "3/2", bestseller: false, desc: "Long exposure transforms a mountain stream into silk, creating an otherworldly composition of motion and stillness." },
+    { id: 6, title: "Distant Peaks", collection: "landscapes", orientation: "landscape", image: "fletcher-distant-peaks", aspect: "3/2", bestseller: true, desc: "Layer upon layer of mountain ridges fade into atmospheric haze, creating a sense of infinite depth." },
+    { id: 7, title: "Tidal Patterns", collection: "coastal", orientation: "landscape", image: "fletcher-tidal-patterns", aspect: "3/2", bestseller: false, desc: "Receding tides leave intricate patterns on a sandy beach, nature's own abstract artwork." },
+    { id: 8, title: "Forest Cathedral", collection: "nature", orientation: "portrait", image: "fletcher-forest-cath", aspect: "2/3", bestseller: true, desc: "Tall trees form a natural cathedral, their canopy creating a kaleidoscope of green light." },
+    { id: 9, title: "Solitude", collection: "black-white", orientation: "landscape", image: "fletcher-solitude-bw", aspect: "3/2", bestseller: false, desc: "A single figure walks along an endless beach, a meditation on solitude and the vastness of nature." },
+    { id: 10, title: "Chromatic Drift", collection: "fine-art", orientation: "landscape", image: "fletcher-chromatic-drift", aspect: "3/2", bestseller: false, desc: "Abstract colour fields merge and separate like a painter's palette, pushing the boundaries of photographic art." },
+    { id: 11, title: "Snow Silence", collection: "landscapes", orientation: "landscape", image: "fletcher-snow-silence", aspect: "3/2", bestseller: false, desc: "Fresh snowfall blankets a mountain valley in pristine white, the silence almost palpable." },
+    { id: 12, title: "Storm Approaching", collection: "coastal", orientation: "landscape", image: "fletcher-storm-coast", aspect: "3/2", bestseller: true, desc: "Dramatic storm clouds gather over a lighthouse, the contrast between dark sky and white waves creates raw power." },
+    { id: 13, title: "Morning Dew", collection: "nature", orientation: "portrait", image: "fletcher-morning-dew", aspect: "2/3", bestseller: false, desc: "Macro precision reveals perfect dewdrops on wild grass, each one a tiny lens reflecting the world." },
+    { id: 14, title: "Urban Geometry", collection: "black-white", orientation: "portrait", image: "fletcher-urban-geom", aspect: "2/3", bestseller: false, desc: "Architectural lines converge into abstract patterns, finding beauty in the geometry of the built environment." },
+    { id: 15, title: "Light Study No.7", collection: "fine-art", orientation: "square", image: "fletcher-light-study7", aspect: "1/1", bestseller: false, desc: "Pure light and shadow create a minimalist composition that explores the fundamental nature of photography." },
+    { id: 16, title: "The Pass", collection: "landscapes", orientation: "landscape", image: "fletcher-the-pass", aspect: "3/2", bestseller: false, desc: "A winding mountain pass cuts through dramatic terrain, a testament to nature's grand scale." },
+];
+
+const prices = { A5: 45, A4: 75, A3: 120 };
+const sizes = ['A5', 'A4', 'A3'];
+const sizeDims = { A5: '21 × 14.8 cm', A4: '29.7 × 21 cm', A3: '42 × 29.7 cm' };
+
+let cart = [];
+let currentFilter = 'all';
+let testimonialIndex = 0;
+let galleryImages = [];
+let galleryIndex = 0;
+let checkoutStep = 1;
+
+// ==================== RENDER PRODUCTS ====================
+function getImageUrl(seed, w, h) {
+    return `https://picsum.photos/seed/${seed}/${w}/${h}.jpg`;
+}
+
+function renderBestSellers() {
+    const grid = document.getElementById('bestSellersGrid');
+    const best = products.filter(p => p.bestseller);
+    grid.innerHTML = best.map(p => `
+        <div class="masonry-item product-card group bg-white overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+            <div class="relative overflow-hidden">
+                <img src="${getImageUrl(p.image, 600, p.aspect === '2/3' ? 900 : 400)}" alt="${p.title}" class="w-full object-cover img-zoom ${p.collection === 'black-white' ? 'grayscale' : ''}" loading="lazy">
+                <div class="quick-view absolute bottom-4 left-4 right-4">
+                    <span class="inline-flex items-center justify-center w-full py-3 bg-white/95 text-charcoal text-xs uppercase tracking-widest font-medium hover:bg-gold hover:text-white transition-colors">
+                        Quick View
+                    </span>
+                </div>
+            </div>
+            <div class="p-4">
+                <h3 class="font-playfair text-base font-500">${p.title}</h3>
+                <p class="text-medgray text-sm mt-1">From £${prices.A5}</p>
+                <div class="add-reveal mt-3">
+                    <button onclick="event.stopPropagation(); quickAdd(${p.id})" class="w-full py-2.5 border border-charcoal text-charcoal text-xs uppercase tracking-widest hover:bg-charcoal hover:text-white transition-all duration-300">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    const search = document.getElementById('shopSearch').value.toLowerCase();
+    const filtered = products.filter(p => {
+        const matchFilter = currentFilter === 'all' || p.collection === currentFilter;
+        const matchSearch = p.title.toLowerCase().includes(search) || p.collection.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search);
+        return matchFilter && matchSearch;
+    });
+    
+    document.getElementById('noResults').classList.toggle('hidden', filtered.length > 0);
+    
+    grid.innerHTML = filtered.map(p => `
+        <div class="product-card group bg-white overflow-hidden cursor-pointer animate-scale-in" onclick="openProductModal(${p.id})" data-collection="${p.collection}">
+            <div class="relative overflow-hidden ${p.aspect === '2/3' ? 'aspect-[2/3]' : p.aspect === '1/1' ? 'aspect-square' : 'aspect-[3/2]'}">
+                <img src="${getImageUrl(p.image, 500, p.aspect === '2/3' ? 750 : p.aspect === '1/1' ? 500 : 333)}" alt="${p.title}" class="w-full h-full object-cover img-zoom ${p.collection === 'black-white' ? 'grayscale' : ''}" loading="lazy">
+                <div class="quick-view absolute bottom-3 left-3 right-3">
+                    <span class="inline-flex items-center justify-center w-full py-2.5 bg-white/95 text-charcoal text-xs uppercase tracking-widest font-medium hover:bg-gold hover:text-white transition-colors">
+                        Quick View
+                    </span>
+                </div>
+            </div>
+            <div class="p-4">
+                <p class="text-[10px] uppercase tracking-widest text-gold font-medium">${p.collection.replace('-', ' & ')}</p>
+                <h3 class="font-playfair text-base font-500 mt-1">${p.title}</h3>
+                <p class="text-medgray text-sm mt-1">From £${prices.A5}</p>
+                <div class="add-reveal mt-3">
+                    <button onclick="event.stopPropagation(); quickAdd(${p.id})" class="w-full py-2.5 border border-charcoal text-charcoal text-xs uppercase tracking-widest hover:bg-charcoal hover:text-white transition-all duration-300">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ==================== FILTERS ====================
+function setFilter(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+    });
+    renderProducts();
+}
+
+function filterByCollection(collection) {
+    setTimeout(() => {
+        setFilter(collection);
+        document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+
+function filterProducts() {
+    renderProducts();
+}
+
+// ==================== PRODUCT MODAL ====================
+function openProductModal(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    
+    galleryImages = sizes.map((s, i) => getImageUrl(p.image + '-' + i, 1200, p.aspect === '2/3' ? 1800 : 800));
+    galleryImages.unshift(getImageUrl(p.image, 1200, p.aspect === '2/3' ? 1800 : 800));
+    galleryIndex = 0;
+    
+    const modal = document.getElementById('productModal');
+    const content = document.getElementById('productModalContent');
+    
+    content.innerHTML = `
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-16">
+            <!-- Left: Gallery -->
+            <div>
+                <div class="relative overflow-hidden gallery-zoom" onclick="openFullscreenGallery()" style="aspect-ratio: ${p.aspect === '2/3' ? '2/3' : p.aspect === '1/1' ? '1/1' : '3/2'};">
+                    <img id="modalMainImage" src="${getImageUrl(p.image, 1200, p.aspect === '2/3' ? 1800 : 800)}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                    <div class="absolute top-4 right-4 bg-white/90 px-3 py-1.5 text-xs uppercase tracking-widest text-medgray">
+                        ${p.collection.replace('-', ' & ')}
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-3">
+                    ${[0,1,2,3].map(i => `
+                        <button onclick="event.stopPropagation(); changeModalImage(${i})" class="w-20 h-20 overflow-hidden border-2 ${i === 0 ? 'border-charcoal' : 'border-transparent hover:border-medgray'} transition-colors">
+                            <img src="${i === 0 ? getImageUrl(p.image, 200, 200) : getImageUrl(p.image + '-' + (i-1), 200, 200)}" alt="" class="w-full h-full object-cover">
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+            
+            <!-- Right: Details -->
+            <div class="flex flex-col">
+                <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium mb-3">${p.collection.replace('-', ' & ')}</p>
+                <h2 class="font-playfair text-3xl md:text-4xl font-500 tracking-tight">${p.title}</h2>
+                <div class="gold-line mt-4 mb-6"></div>
+                <p class="text-medgray leading-relaxed mb-8">${p.desc}</p>
+                
+                <!-- Size Selector -->
+                <div class="mb-6">
+                    <p class="text-xs uppercase tracking-widest font-medium mb-3">Select Size</p>
+                    <div class="flex gap-3">
+                        ${sizes.map((s, i) => `
+                            <button onclick="selectSize('${s}', ${p.id})" class="size-btn ${i === 0 ? 'active' : ''} px-5 py-3 border border-border text-sm hover:border-charcoal transition-all duration-200" data-size="${s}">
+                                <span class="font-medium">${s}</span>
+                                <span class="block text-xs text-medgray mt-0.5">${sizeDims[s]}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <!-- Price -->
+                <div class="mb-8">
+                    <span id="modalPrice" class="font-playfair text-3xl font-500">£${prices.A5}</span>
+                    <span class="text-medgray text-sm ml-2">inc. free UK delivery over £150</span>
+                </div>
+                
+                <!-- Add to Cart -->
+                <button id="modalAddBtn" onclick="addFromModal(${p.id})" class="w-full py-4 bg-accent text-white text-sm font-medium uppercase tracking-widest hover:bg-charcoal transition-colors duration-300 mb-6">
+                    Add to Cart
+                </button>
+                
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-3 gap-4 py-6 border-t border-b border-border">
+                    <div class="text-center">
+                        <i data-lucide="award" class="w-5 h-5 mx-auto text-gold mb-2"></i>
+                        <p class="text-[10px] uppercase tracking-widest text-medgray">Museum Quality</p>
+                    </div>
+                    <div class="text-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 mx-auto text-gold mb-2"></i>
+                        <p class="text-[10px] uppercase tracking-widest text-medgray">Secure Checkout</p>
+                    </div>
+                    <div class="text-center">
+                        <i data-lucide="globe" class="w-5 h-5 mx-auto text-gold mb-2"></i>
+                        <p class="text-[10px] uppercase tracking-widest text-medgray">Worldwide Shipping</p>
+                    </div>
+                </div>
+                
+                <!-- Accordion -->
+                <div class="mt-6">
+                    <div class="border-b border-border">
+                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between py-4 text-sm font-medium">
+                            Artwork Details
+                            <i data-lucide="chevron-down" class="w-4 h-4 accordion-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="text-sm text-medgray leading-relaxed pb-4">Printed on Hahnemühle Photo Rag 308gsm, a premium 100% cotton paper with a smooth matte finish. Uses archival pigment inks rated for 100+ years. Each print is hand-signed and comes with a certificate of authenticity.</p>
+                        </div>
+                    </div>
+                    <div class="border-b border-border">
+                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between py-4 text-sm font-medium">
+                            Shipping Information
+                            <i data-lucide="chevron-down" class="w-4 h-4 accordion-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="text-sm text-medgray leading-relaxed pb-4">UK: Free delivery on orders over £150. Standard delivery 3-5 working days. International: Tracked delivery 7-14 working days. All prints are carefully packaged in archival sleeves with rigid backing boards.</p>
+                        </div>
+                    </div>
+                    <div class="border-b border-border">
+                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between py-4 text-sm font-medium">
+                            Returns & Frames
+                            <i data-lucide="chevron-down" class="w-4 h-4 accordion-icon"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="text-sm text-medgray leading-relaxed pb-4">If you're not completely satisfied, returns are accepted within 14 days. Prints are sold unframed to allow you to choose the perfect frame for your space. We recommend professional framing for the best results.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related -->
+                <div class="mt-10">
+                    <p class="text-xs uppercase tracking-widest font-medium mb-4">You May Also Like</p>
+                    <div class="grid grid-cols-3 gap-3">
+                        ${products.filter(x => x.collection === p.collection && x.id !== p.id).slice(0, 3).map(r => `
+                            <div class="cursor-pointer group" onclick="openProductModal(${r.id})">
+                                <div class="aspect-square overflow-hidden">
+                                    <img src="${getImageUrl(r.image, 200, 200)}" alt="${r.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${r.collection === 'black-white' ? 'grayscale' : ''}">
+                                </div>
+                                <p class="text-xs mt-2 font-medium truncate">${r.title}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Sticky mobile purchase -->
+        <div class="sticky-purchase lg:hidden bg-white border-t border-border px-6 py-3 flex items-center justify-between mt-8">
+            <div>
+                <p class="font-playfair text-lg" id="stickyPrice">£${prices.A5}</p>
+                <p class="text-[10px] text-medgray uppercase tracking-widest" id="stickySize">Size: A5</p>
+            </div>
+            <button onclick="addFromModal(${p.id})" class="px-6 py-3 bg-accent text-white text-xs uppercase tracking-widest">Add to Cart</button>
+        </div>
+    `;
+    
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+    
+    // Store selected size
+    modal.dataset.selectedSize = 'A5';
+    modal.dataset.productId = id;
+}
+
+let selectedModalSize = 'A5';
+
+function selectSize(size, productId) {
+    selectedModalSize = size;
+    document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.size === size);
+    });
+    document.getElementById('modalPrice').textContent = `£${prices[size]}`;
+    const stickyPrice = document.getElementById('stickyPrice');
+    const stickySize = document.getElementById('stickySize');
+    if (stickyPrice) stickyPrice.textContent = `£${prices[size]}`;
+    if (stickySize) stickySize.textContent = `Size: ${size}`;
+}
+
+function addFromModal(id) {
+    addToCart(id, selectedModalSize);
+    closeProductModal();
+}
+
+function changeModalImage(index) {
+    galleryIndex = index;
+    const img = document.getElementById('modalMainImage');
+    img.style.opacity = '0';
+    setTimeout(() => {
+        img.src = galleryImages[index];
+        img.style.opacity = '1';
+    }, 200);
+    img.style.transition = 'opacity 0.3s';
+    document.querySelectorAll('.size-btn').forEach(() => {}); // reset
+    document.querySelectorAll('#productModalContent .flex.gap-3 button').forEach((btn, i) => {
+        btn.classList.toggle('border-charcoal', i === index);
+        btn.classList.toggle('border-transparent', i !== index);
+    });
+}
+
+function closeProductModal() {
+    document.getElementById('productModal').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
+function toggleAccordion(btn) {
+    const content = btn.nextElementSibling;
+    const icon = btn.querySelector('.accordion-icon');
+    content.classList.toggle('open');
+    icon.classList.toggle('rotated');
+}
+
+// ==================== FULLSCREEN GALLERY ====================
+function openFullscreenGallery() {
+    document.getElementById('galleryFullscreen').classList.remove('hidden');
+    document.getElementById('fullscreenImage').src = galleryImages[galleryIndex];
+    document.body.style.overflow = 'hidden';
+}
+
+function closeFullscreenGallery() {
+    document.getElementById('galleryFullscreen').classList.add('hidden');
+    if (!document.getElementById('productModal').classList.contains('hidden')) return;
+    document.body.style.overflow = '';
+}
+
+function nextGalleryImage() {
+    galleryIndex = (galleryIndex + 1) % galleryImages.length;
+    document.getElementById('fullscreenImage').src = galleryImages[galleryIndex];
+}
+
+function prevGalleryImage() {
+    galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length;
+    document.getElementById('fullscreenImage').src = galleryImages[galleryIndex];
+}
+
+// ==================== CART ====================
+function addToCart(id, size = 'A5') {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const existing = cart.find(c => c.id === id && c.size === size);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ id, size, qty: 1, title: p.title, image: p.image, collection: p.collection, aspect: p.aspect });
+    }
+    updateCartUI();
+    showToast(`${p.title} (${size}) added to cart`);
+}
+
+function quickAdd(id) {
+    addToCart(id, 'A4');
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+    renderCartItems();
+}
+
+function updateQty(index, delta) {
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) cart.splice(index, 1);
+    updateCartUI();
+    renderCartItems();
+}
+
+function updateCartUI() {
+    const count = cart.reduce((sum, c) => sum + c.qty, 0);
+    const countEl = document.getElementById('cartCount');
+    if (count > 0) {
+        countEl.textContent = count;
+        countEl.classList.remove('hidden');
+    } else {
+        countEl.classList.add('hidden');
+    }
+}
+
+function renderCartItems() {
+    const empty = document.getElementById('emptyCart');
+    const list = document.getElementById('cartItemsList');
+    const footer = document.getElementById('cartFooter');
+    
+    if (cart.length === 0) {
+        empty.classList.remove('hidden');
+        list.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+    }
+    
+    empty.classList.add('hidden');
+    list.classList.remove('hidden');
+    footer.classList.remove('hidden');
+    
+    let subtotal = 0;
+    list.innerHTML = cart.map((c, i) => {
+        const price = prices[c.size] * c.qty;
+        subtotal += price;
+        return `
+            <div class="flex gap-4 py-4 border-b border-borderLight animate-fade-in">
+                <div class="w-20 h-20 flex-shrink-0 overflow-hidden ${c.collection === 'black-white' ? 'grayscale' : ''}">
+                    <img src="${getImageUrl(c.image, 160, 160)}" alt="${c.title}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-playfair text-sm font-500 truncate">${c.title}</h4>
+                    <p class="text-xs text-medgray mt-0.5">Size: ${c.size} · ${sizeDims[c.size]}</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center border border-border">
+                            <button onclick="updateQty(${i}, -1)" class="qty-btn w-8 h-8 flex items-center justify-center text-xs">−</button>
+                            <span class="w-8 h-8 flex items-center justify-center text-xs font-medium">${c.qty}</span>
+                            <button onclick="updateQty(${i}, 1)" class="qty-btn w-8 h-8 flex items-center justify-center text-xs">+</button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-medium">£${price}</span>
+                            <button onclick="removeFromCart(${i})" class="text-medgray hover:text-charcoal transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    document.getElementById('cartSubtotal').textContent = `£${subtotal}`;
+    lucide.createIcons();
+}
+
+function openCart() {
+    renderCartItems();
+    document.getElementById('cartOverlay').classList.remove('hidden');
+    document.getElementById('cartDrawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+    document.getElementById('cartOverlay').classList.add('hidden');
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// ==================== CHECKOUT ====================
+function openCheckout() {
+    if (cart.length === 0) return;
+    closeCart();
+    checkoutStep = 1;
+    renderCheckout();
+    document.getElementById('checkoutModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+    document.getElementById('checkoutModal').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
+function renderCheckout() {
+    const content = document.getElementById('checkoutContent');
+    const subtotal = cart.reduce((sum, c) => sum + prices[c.size] * c.qty, 0);
+    const shipping = subtotal >= 150 ? 0 : 12;
+    const total = subtotal + shipping;
+    
+    const steps = [
+        { num: 1, label: 'Information' },
+        { num: 2, label: 'Shipping' },
+        { num: 3, label: 'Payment' }
+    ];
+    
+    content.innerHTML = `
+        <div class="mb-12">
+            <h2 class="font-playfair text-3xl font-500 text-center mb-8">Checkout</h2>
+            <div class="flex items-center justify-center gap-2">
+                ${steps.map((s, i) => `
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-medium ${checkoutStep > s.num ? 'step-complete' : checkoutStep === s.num ? 'step-active' : 'step-inactive'}">
+                            ${checkoutStep > s.num ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : s.num}
+                        </div>
+                        <span class="text-xs uppercase tracking-widest ${checkoutStep >= s.num ? 'text-charcoal' : 'text-medgray'} hidden sm:inline">${s.label}</span>
+                        ${i < steps.length - 1 ? '<div class="w-8 h-px bg-border mx-1"></div>' : ''}
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+        
+        <div class="grid lg:grid-cols-5 gap-10">
+            <div class="lg:col-span-3">
+                ${checkoutStep === 1 ? `
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">First Name</label>
+                                <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="John" id="fn">
+                            </div>
+                            <div>
+                                <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="Fletcher" id="ln">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Email</label>
+                            <input type="email" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="john@example.com" id="em">
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Address</label>
+                            <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="123 Gallery Lane" id="addr">
+                        </div>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div>
+                                <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">City</label>
+                                <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="London" id="city">
+                            </div>
+                            <div>
+                                <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Postcode</label>
+                                <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="SW1A 1AA" id="post">
+                            </div>
+                            <div>
+                                <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Country</label>
+                                <select class="w-full px-4 py-3.5 border border-border text-sm bg-white" id="country">
+                                    <option>United Kingdom</option>
+                                    <option>United States</option>
+                                    <option>Australia</option>
+                                    <option>Canada</option>
+                                    <option>Germany</option>
+                                    <option>France</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="goCheckoutStep(2)" class="w-full py-4 bg-accent text-white text-sm font-medium uppercase tracking-widest hover:bg-charcoal transition-colors duration-300 mt-4">
+                            Continue to Shipping
+                        </button>
+                        <p class="text-center text-xs text-medgray mt-3">
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" checked class="accent-charcoal"> Continue as guest
+                            </label>
+                        </p>
+                    </div>
+                ` : checkoutStep === 2 ? `
+                    <div class="space-y-4">
+                        <div class="border border-border p-5 flex items-center justify-between">
+                            <div>
+                                <p class="font-medium text-sm">Standard Shipping</p>
+                                <p class="text-xs text-medgray mt-0.5">3-5 working days</p>
+                            </div>
+                            <span class="text-sm font-medium">${shipping === 0 ? 'FREE' : '£' + shipping}</span>
+                        </div>
+                        <div class="border border-border p-5 flex items-center justify-between opacity-50">
+                            <div>
+                                <p class="font-medium text-sm">Express Shipping</p>
+                                <p class="text-xs text-medgray mt-0.5">1-2 working days</p>
+                            </div>
+                            <span class="text-sm font-medium">£25</span>
+                        </div>
+                        ${subtotal < 150 ? `<p class="text-xs text-gold text-center mt-2">Add £${150 - subtotal} more for free UK delivery</p>` : ''}
+                        <div class="flex gap-3 mt-6">
+                            <button onclick="goCheckoutStep(1)" class="flex-1 py-4 border border-border text-sm font-medium uppercase tracking-widest hover:bg-secondary transition-colors">
+                                Back
+                            </button>
+                            <button onclick="goCheckoutStep(3)" class="flex-1 py-4 bg-accent text-white text-sm font-medium uppercase tracking-widest hover:bg-charcoal transition-colors duration-300">
+                                Continue to Payment
+                            </button>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="space-y-5">
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Card Number</label>
+                            <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Expiry</label>
+                                <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div>
+                                <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">CVC</label>
+                                <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-medgray mb-2 block">Name on Card</label>
+                            <input type="text" class="w-full px-4 py-3.5 border border-border text-sm" placeholder="John Fletcher">
+                        </div>
+                        <div class="border-t border-border pt-5">
+                            <p class="text-xs uppercase tracking-widest text-medgray mb-3">Or pay with</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="flex items-center justify-center gap-2 py-3 border border-border hover:bg-secondary transition-colors text-sm">
+                                    <i data-lucide="smartphone" class="w-4 h-4"></i> Apple Pay
+                                </button>
+                                <button class="flex items-center justify-center gap-2 py-3 border border-border hover:bg-secondary transition-colors text-sm">
+                                    <span class="font-bold text-blue-600 text-xs">Pay</span> PayPal
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 mt-6">
+                            <button onclick="goCheckoutStep(2)" class="flex-1 py-4 border border-border text-sm font-medium uppercase tracking-widest hover:bg-secondary transition-colors">
+                                Back
+                            </button>
+                            <button onclick="placeOrder()" class="flex-1 py-4 bg-gold text-white text-sm font-medium uppercase tracking-widest hover:bg-goldLight transition-colors duration-300">
+                                Place Order — £${total}
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 text-xs text-medgray mt-2">
+                            <i data-lucide="lock" class="w-3 h-3"></i> 256-bit SSL encrypted
+                        </div>
+                    </div>
+                `}
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="lg:col-span-2">
+                <div class="bg-secondary p-6">
+                    <h3 class="text-xs uppercase tracking-widest font-medium mb-4">Order Summary</h3>
+                    <div class="space-y-3 max-h-64 overflow-y-auto mb-4">
+                        ${cart.map(c => `
+                            <div class="flex gap-3">
+                                <div class="w-14 h-14 flex-shrink-0 overflow-hidden ${c.collection === 'black-white' ? 'grayscale' : ''}">
+                                    <img src="${getImageUrl(c.image, 112, 112)}" alt="${c.title}" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-medium truncate">${c.title}</p>
+                                    <p class="text-xs text-medgray">${c.size} · Qty: ${c.qty}</p>
+                                </div>
+                                <span class="text-sm">£${prices[c.size] * c.qty}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="border-t border-border pt-4 space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-medgray">Subtotal</span>
+                            <span>£${subtotal}</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-medgray">Shipping</span>
+                            <span>${shipping === 0 ? 'FREE' : '£' + shipping}</span>
+                        </div>
+                        <div class="flex justify-between font-medium pt-2 border-t border-border">
+                            <span>Total</span>
+                            <span>£${total}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    lucide.createIcons();
+}
+
+function goCheckoutStep(step) {
+    if (step === 2 && checkoutStep === 1) {
+        const fn = document.getElementById('fn');
+        if (fn && fn.value.trim() === '') {
+            fn.style.borderColor = '#ef4444';
+            fn.focus();
+            return;
+        }
+    }
+    checkoutStep = step;
+    renderCheckout();
+}
+
+function placeOrder() {
+    cart = [];
+    updateCartUI();
+    closeCheckout();
+    showToast('Order placed successfully! Thank you.', 'success');
+}
+
+// ==================== SEARCH ====================
+function toggleSearch() {
+    const overlay = document.getElementById('searchOverlay');
+    overlay.classList.toggle('hidden');
+    if (!overlay.classList.contains('hidden')) {
+        document.getElementById('searchInput').focus();
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+        document.getElementById('searchResults').innerHTML = '';
+        document.getElementById('searchInput').value = '';
+    }
+}
+
+function handleSearch(e) {
+    if (e.key !== 'Enter') return;
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const results = products.filter(p => p.title.toLowerCase().includes(q) || p.collection.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+    const container = document.getElementById('searchResults');
+    if (results.length === 0) {
+        container.innerHTML = '<p class="text-medgray text-sm">No results found.</p>';
+        return;
+    }
+    container.innerHTML = results.slice(0, 5).map(p => `
+        <button onclick="toggleSearch(); openProductModal(${p.id})" class="w-full flex items-center gap-4 py-3 border-b border-borderLight hover:bg-secondary transition-colors text-left">
+            <div class="w-12 h-12 overflow-hidden flex-shrink-0 ${p.collection === 'black-white' ? 'grayscale' : ''}">
+                <img src="${getImageUrl(p.image, 96, 96)}" alt="${p.title}" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <p class="font-medium text-sm">${p.title}</p>
+                <p class="text-xs text-medgray">${p.collection.replace('-', ' & ')} · From £${prices.A5}</p>
+            </div>
+        </button>
+    `).join('');
+    lucide.createIcons();
+}
+
+// ==================== MOBILE MENU ====================
+function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    const icon = document.getElementById('menuIcon');
+    const isOpen = document.getElementById('mobileMenu').classList.contains('open');
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+// ==================== TESTIMONIALS ====================
+function initTestimonials() {
+    const dots = document.getElementById('testimonialDots');
+    const count = 3;
+    dots.innerHTML = Array.from({ length: count }, (_, i) => 
+        `<button onclick="goToTestimonial(${i})" class="w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-charcoal w-6' : 'bg-border'}" data-dot="${i}"></button>`
+    ).join('');
+}
+
+function goToTestimonial(index) {
+    testimonialIndex = index;
+    document.getElementById('testimonialTrack').style.transform = `translateX(-${index * 100}%)`;
+    document.querySelectorAll('[data-dot]').forEach((dot, i) => {
+        dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === index ? 'bg-charcoal w-6' : 'bg-border'}`;
+    });
+}
+
+function nextTestimonial() { goToTestimonial((testimonialIndex + 1) % 3); }
+function prevTestimonial() { goToTestimonial((testimonialIndex - 1 + 3) % 3); }
+
+// ==================== NEWSLETTER ====================
+function handleNewsletter(e) {
+    e.preventDefault();
+    const email = document.getElementById('newsletterEmail').value;
+    if (email) {
+        showToast('Welcome to the Collector\'s List!', 'success');
+        document.getElementById('newsletterEmail').value = '';
+    }
+}
+
+// ==================== TOAST ====================
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast flex items-center gap-3 px-5 py-4 bg-white shadow-xl border border-border max-w-sm`;
+    toast.innerHTML = `
+        <i data-lucide="${type === 'success' ? 'check-circle' : 'shopping-bag'}" class="w-5 h-5 ${type === 'success' ? 'text-green-500' : 'text-gold'} flex-shrink-0"></i>
+        <p class="text-sm text-charcoal">${message}</p>
+    `;
+    container.appendChild(toast);
+    lucide.createIcons();
+    setTimeout(() => {
+        toast.style.transition = 'opacity 0.3s, transform 0.3s';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// ==================== CLOSE ALL ====================
+function closeAllModals() {
+    closeCart();
+    closeProductModal();
+    closeCheckout();
+    closeFullscreenGallery();
+    const search = document.getElementById('searchOverlay');
+    if (!search.classList.contains('hidden')) toggleSearch();
+    const menu = document.getElementById('mobileMenu');
+    if (menu.classList.contains('open')) toggleMobileMenu();
+}
+
+// ==================== HEADER SCROLL ====================
+function handleScroll() {
+    const header = document.getElementById('mainHeader');
+    if (window.scrollY > 80) {
+        header.classList.add('header-scrolled');
+    } else {
+        header.classList.remove('header-scrolled');
+    }
+}
+
+// ==================== PARALLAX ====================
+function handleParallax() {
+    const hero = document.querySelector('.hero-parallax');
+    if (hero && window.scrollY < window.innerHeight) {
+        hero.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+    }
+}
+
+// ==================== REVEAL ON SCROLL ====================
+function handleReveal() {
+    document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+            el.classList.add('visible');
+        }
+    });
+}
+
+// ==================== KEYBOARD ====================
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllModals();
+    if (!document.getElementById('galleryFullscreen').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') nextGalleryImage();
+        if (e.key === 'ArrowLeft') prevGalleryImage();
+    }
+});
+
+// ==================== INIT ====================
+window.addEventListener('scroll', () => {
+    handleScroll();
+    handleParallax();
+    handleReveal();
+}, { passive: true });
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderBestSellers();
+    renderProducts();
+    initTestimonials();
+    lucide.createIcons();
+    handleReveal();
+    
+    // Auto-rotate testimonials
+    setInterval(() => nextTestimonial(), 6000);
+});
+</script>
+
+</body>
+</html>
